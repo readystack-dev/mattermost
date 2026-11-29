@@ -1,11 +1,11 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "mattermost",
-  "image": "readystack/mattermost:v12.0.2-CE-ubuntu24.04-r4",
+  "image": "readystack/mattermost:v12.1.0-CE-ubuntu24.04-r1",
   "build_method": "source-rebuild-go",
   "source": {
     "repo": "https://github.com/mattermost/mattermost",
-    "ref": "v12.0.2",
+    "ref": "v12.1.0",
     "builder_image": "golang:1.26.11-bookworm",
     "go_module_root": "github.com/mattermost/mattermost/server/v8",
     "go_version_required": "1.26.10",
@@ -41,23 +41,23 @@
       ],
       "node_version": "24",
       "cmds": [
-        "(cd webapp && npm ci --include=dev)",
+        "(cd webapp && npm_config_engine_strict=false npm ci --include=dev)",
         "(cd webapp && NODE_OPTIONS=--max-old-space-size=6144 npm run build)",
         "test -d webapp/channels/dist && echo 'webapp build present'",
         "rm -rf webapp/node_modules webapp/*/node_modules webapp/platform/*/node_modules"
       ],
-      "_note": "FILESYSTEM-asset materialization, NOT a go:embed \u2014 the server serves the web client from a client/ directory next to the binary at runtime, so this output is carried into the runtime image by offline_stage_copies below rather than compiled in. npm (not pnpm/yarn): webapp/package-lock.json is the only committed lockfile and package.json declares engines node ^24 / npm ^11 with no packageManager field. `npm run build` is `node scripts/build.mjs`, which is exactly what upstream's `make dist` invokes. --include=dev is required because the build toolchain itself lives in devDependencies. The postinstall runs patch-package against the committed patches in webapp/patches/ (five at v12.0.0), which is offline-safe. LAST CMD MATTERS: the renderer's own cleanup is `rm -rf node_modules` at the repo ROOT only, so mattermost's webapp/node_modules \u2014 an npm-workspaces tree with a copy under each of seven workspaces \u2014 would ride into the exported vendored source. That is the L-A56 shape that deadlocked buildkit's local export on grafana's ~48k-file tree, and nothing downstream needs it: the offline stage builds from server/vendor and copies webapp/channels/dist, neither of which lives under node_modules. SUBSHELLS, not bare `cd`: the renderer joins these cmds with && into ONE RUN, so the working directory PERSISTS from one to the next. A second bare `cd webapp` would resolve against /src/webapp and fail on a directory that does not exist, and the paths in the two cmds after it would be wrong in the same way. Wrapping each cd in a subshell keeps every command anchored at /src.",
+      "_note": "FILESYSTEM-asset materialization, NOT a go:embed \u2014 the server serves the web client from a client/ directory next to the binary at runtime, so this output is carried into the runtime image by offline_stage_copies below rather than compiled in. npm (not pnpm/yarn): webapp/package-lock.json is the only committed lockfile and since v12.1.0 webapp/package.json pins engines node 24.11.1 / npm 11.6.2 exactly (packageManager npm@11.6.2) and webapp/.npmrc sets engine-strict=true (upstream 7c55cb93c276, #38265, \"Stop package-lock.json from losing its peer markers\"), so npm ci refuses any other Node with EBADENGINE (chain 1260, 2026-11-28: node v24.22.3 / npm 11.19.1). ENGINE-STRICT IS RELAXED FOR THAT ONE npm ci: npm_config_engine_strict=false in its environment outranks the project .npmrc, so npm only warns. Upstream's reason for engine-strict is that a different npm REWRITES package-lock.json with its own semantics (npm 10 strips the \"peer\" markers); npm ci never writes the lockfile (it installs it as committed or fails), and our npm 11.19.1 is the same major as 11.6.2. The build keeps nodejs.org's newest 24.x (source.vendor_build.node_dist) rather than 24.11.1 (2025-11-11), which six Node 24 security releases (24.13.0 to 24.22.3) postdate. `npm run build` is `node scripts/build.mjs`, which is exactly what upstream's `make dist` invokes. --include=dev is required because the build toolchain itself lives in devDependencies. The postinstall runs patch-package against the committed patches in webapp/patches/ (five at v12.0.0), which is offline-safe. LAST CMD MATTERS: the renderer's own cleanup is `rm -rf node_modules` at the repo ROOT only, so mattermost's webapp/node_modules \u2014 an npm-workspaces tree with a copy under each of seven workspaces \u2014 would ride into the exported vendored source. That is the L-A56 shape that deadlocked buildkit's local export on grafana's ~48k-file tree, and nothing downstream needs it: the offline stage builds from server/vendor and copies webapp/channels/dist, neither of which lives under node_modules. SUBSHELLS, not bare `cd`: the renderer joins these cmds with && into ONE RUN, so the working directory PERSISTS from one to the next. A second bare `cd webapp` would resolve against /src/webapp and fail on a directory that does not exist, and the paths in the two cmds after it would be wrong in the same way. Wrapping each cd in a subshell keeps every command anchored at /src.",
       "node_dist": {
         "version": "24.22.3",
         "sha256": "061ec3e3062115705b56b51fa9cc330ab50d34b6969387d4e4b1a50c6809acc2"
       }
     },
-    "source_date_epoch": 1795543317,
-    "source_date_epoch_provenance": "the time release v12.0.2-CE-ubuntu24.04-r4 was cut (2026-11-24T18:01:57Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 13ae6c4cf1a8, dated 2026-11-04T06:08:14Z (source.commit_epoch).",
+    "source_date_epoch": 1795614458,
+    "source_date_epoch_provenance": "the time release v12.1.0-CE-ubuntu24.04-r1 was cut (2026-11-25T13:47:38Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 243e3d013520, dated 2026-11-05T08:43:51Z (source.commit_epoch).",
     "_version_note": "v12.0.0 is the LATEST GA (queue-latest-version policy; checked 2026-10-20): published 2026-10-14, prerelease=false. v11.11.2 (2026-10-19) is a patch on the older 11.11 line and v12.1.0-rc1 is a release candidate. Do not confuse the per-package tags in this monorepo with the application release.",
-    "commit": "13ae6c4cf1a8e73c35a4f0c8816a505506c7acdd",
+    "commit": "243e3d0135203ab9166fe8f2873b07f697b06fd4",
     "source_date_epoch_basis": "release-cut",
-    "commit_epoch": 1793772494
+    "commit_epoch": 1793868231
   },
   "binaries_from_source": [
     {
@@ -69,8 +69,10 @@
       "build_tags": [
         "production"
       ],
-      "ldflags": "-s -w",
+      "ldflags": "-s -w -X github.com/mattermost/mattermost/server/public/model.BuildNumber=@VERSION_BARE@ -X github.com/mattermost/mattermost/server/public/model.BuildDate=2026-11-25T13:47:38Z -X github.com/mattermost/mattermost/server/public/model.BuildHash=@COMMIT@ -X github.com/mattermost/mattermost/server/public/model.BuildHashEnterprise=none -X github.com/mattermost/mattermost/server/public/model.BuildEnterpriseReady=false",
+      "_ldflags_note": "Upstream's server/Makefile LDFLAGS, which this kit's plain `go build` does not run: model.BuildNumber, BuildDate, BuildHash, BuildHashEnterprise and BuildEnterpriseReady. Without them `mattermost version` and /api/v4/config/client reported an empty build number, hash and BuildEnterpriseReady (live v12.0.2 and chain 1260, watch 21788), and the client config could not show this is a Team Edition build. BuildEnterpriseReady=false and BuildHashEnterprise=none are what the Makefile sets with no enterprise tree. BuildNumber is the release (never `dev`: the server turns on developer behaviour for that value, channels/web/handlers.go). BuildDate is the release's SOURCE_DATE_EPOCH in ISO form, not upstream's `date -u`, so the build stays reproducible and scripts/retarget.py moves it with the release date (release_date.move_ldflag_dates). verify_contains fails the build if the hash stamp did not land (-X on a missing symbol is silently ignored).",
       "verify_subcmd": "version",
+      "verify_contains": "Build Hash: @COMMIT@",
       "why": "The server. -tags production is REQUIRED, not optional: public/model/service_environment_production_default.go is behind that tag, and without it the binary defaults to a dev service environment pointing at different telemetry and licensing endpoints. Upstream always passes it.",
       "out_path": "/mattermost/bin/mattermost"
     },
@@ -83,8 +85,10 @@
       "build_tags": [
         "production"
       ],
-      "ldflags": "-s -w",
+      "ldflags": "-s -w -X github.com/mattermost/mattermost/server/v8/cmd/mmctl/commands.buildDate=2026-11-25T13:47:38Z -X github.com/mattermost/mattermost/server/v8/cmd/mmctl/commands.gitCommit=@COMMIT@",
+      "_ldflags_note": "Upstream's MMCTL_LDFLAGS: buildDate (the release's SOURCE_DATE_EPOCH, as for the server) and gitCommit. gitTreeState and commitDate are left unset (`dev`): the tree is built with source_patches applied, and the upstream commit date is not moved by a retarget.",
       "verify_subcmd": "version",
+      "verify_contains": "@COMMIT@",
       "why": "The admin CLI, and the only supported way to administer this server without a browser \u2014 it is what the admin handbook documents. Builds clean once compliance_export.go is removed (see source_patches).",
       "out_path": "/mattermost/bin/mmctl"
     }

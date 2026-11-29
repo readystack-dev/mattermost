@@ -58,12 +58,13 @@
         "production"
       ],
       "cgo_enabled": 0,
-      "ldflags": "-s -w",
+      "ldflags": "-s -w -X github.com/mattermost/mattermost/server/public/model.BuildNumber=@VERSION_BARE@ -X github.com/mattermost/mattermost/server/public/model.BuildDate=2026-11-25T13:47:38Z -X github.com/mattermost/mattermost/server/public/model.BuildHash=@COMMIT@ -X github.com/mattermost/mattermost/server/public/model.BuildHashEnterprise=none -X github.com/mattermost/mattermost/server/public/model.BuildEnterpriseReady=false",
       "main_pkg": "./cmd/mattermost",
       "module": "github.com/mattermost/mattermost/server/v8",
       "module_dir": "./server",
       "name": "mattermost",
       "out_path": "/mattermost/bin/mattermost",
+      "verify_contains": "Build Hash: @COMMIT@",
       "verify_subcmd": "version",
       "why": "The server. -tags production is REQUIRED, not optional: public/model/service_environment_production_default.go is behind that tag, and without it the binary defaults to a dev service environment pointing at different telemetry and licensing endpoints. Upstream always passes it."
     },
@@ -72,18 +73,19 @@
         "production"
       ],
       "cgo_enabled": 0,
-      "ldflags": "-s -w",
+      "ldflags": "-s -w -X github.com/mattermost/mattermost/server/v8/cmd/mmctl/commands.buildDate=2026-11-25T13:47:38Z -X github.com/mattermost/mattermost/server/v8/cmd/mmctl/commands.gitCommit=@COMMIT@",
       "main_pkg": "./cmd/mmctl",
       "module": "github.com/mattermost/mattermost/server/v8",
       "module_dir": "./server",
       "name": "mmctl",
       "out_path": "/mattermost/bin/mmctl",
+      "verify_contains": "@COMMIT@",
       "verify_subcmd": "version",
       "why": "The admin CLI, and the only supported way to administer this server without a browser \u2014 it is what the admin handbook documents. Builds clean once compliance_export.go is removed (see source_patches)."
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1244,
+  "chain_id": 1260,
   "dep_bumps": [
     {
       "module": "golang.org/x/crypto",
@@ -153,8 +155,8 @@
       "GOWORK": "off"
     },
     "builder_image": "golang:1.26.11-bookworm",
-    "commit": "13ae6c4cf1a8e73c35a4f0c8816a505506c7acdd",
-    "commit_epoch": 1793772494,
+    "commit": "243e3d0135203ab9166fe8f2873b07f697b06fd4",
+    "commit_epoch": 1793868231,
     "ee_strip": [
       "server/enterprise",
       "LICENSE.enterprise"
@@ -168,14 +170,14 @@
     "go_module_root": "github.com/mattermost/mattermost/server/v8",
     "go_version_required": "1.26.10",
     "multi_module": true,
-    "ref": "v12.0.2",
+    "ref": "v12.1.0",
     "repo": "https://github.com/mattermost/mattermost",
-    "source_date_epoch": 1795543317,
+    "source_date_epoch": 1795614458,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v12.0.2-CE-ubuntu24.04-r4 was cut (2026-11-24T18:01:57Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 13ae6c4cf1a8, dated 2026-11-04T06:08:14Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v12.1.0-CE-ubuntu24.04-r1 was cut (2026-11-25T13:47:38Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 243e3d013520, dated 2026-11-05T08:43:51Z (source.commit_epoch).",
     "vendor_build": {
       "cmds": [
-        "(cd webapp && npm ci --include=dev)",
+        "(cd webapp && npm_config_engine_strict=false npm ci --include=dev)",
         "(cd webapp && NODE_OPTIONS=--max-old-space-size=6144 npm run build)",
         "test -d webapp/channels/dist && echo 'webapp build present'",
         "rm -rf webapp/node_modules webapp/*/node_modules webapp/platform/*/node_modules"
@@ -191,5 +193,5 @@
       ]
     }
   },
-  "version": "v12.0.2"
+  "version": "v12.1.0"
 }
