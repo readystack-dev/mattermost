@@ -49,6 +49,26 @@
       "min_version": "0.10.6-2ubuntu0.6",
       "package": "libssh-4",
       "reason": "USN-9187-1: libssh-4 0.10.6-2ubuntu0.5 -> 0.10.6-2ubuntu0.6"
+    },
+    {
+      "min_version": "2.6.1-2ubuntu0.8",
+      "package": "libexpat1",
+      "reason": "USN-9276-1: libexpat1 2.6.1-2ubuntu0.7 -> 2.6.1-2ubuntu0.8"
+    },
+    {
+      "min_version": "74.2-1ubuntu3.2",
+      "package": "libicu74",
+      "reason": "UBUNTU-CVE-2025-5222: libicu74 74.2-1ubuntu3.1 -> 74.2-1ubuntu3.2"
+    },
+    {
+      "min_version": "2.1.28+dfsg1-5ubuntu3.2",
+      "package": "libsasl2-2",
+      "reason": "USN-9275-1: libsasl2-2 2.1.28+dfsg1-5ubuntu3.1 -> 2.1.28+dfsg1-5ubuntu3.2"
+    },
+    {
+      "min_version": "2.1.28+dfsg1-5ubuntu3.2",
+      "package": "libsasl2-modules-db",
+      "reason": "USN-9275-1: libsasl2-modules-db 2.1.28+dfsg1-5ubuntu3.1 -> 2.1.28+dfsg1-5ubuntu3.2"
     }
   ],
   "binaries_from_component_images": [],
@@ -58,7 +78,7 @@
         "production"
       ],
       "cgo_enabled": 0,
-      "ldflags": "-s -w -X github.com/mattermost/mattermost/server/public/model.BuildNumber=@VERSION_BARE@ -X github.com/mattermost/mattermost/server/public/model.BuildDate=2026-11-25T13:47:38Z -X github.com/mattermost/mattermost/server/public/model.BuildHash=@COMMIT@ -X github.com/mattermost/mattermost/server/public/model.BuildHashEnterprise=none -X github.com/mattermost/mattermost/server/public/model.BuildEnterpriseReady=false",
+      "ldflags": "-s -w -X github.com/mattermost/mattermost/server/public/model.BuildNumber=@VERSION_BARE@ -X github.com/mattermost/mattermost/server/public/model.BuildDate=2026-12-02T06:07:55Z -X github.com/mattermost/mattermost/server/public/model.BuildHash=@COMMIT@ -X github.com/mattermost/mattermost/server/public/model.BuildHashEnterprise=none -X github.com/mattermost/mattermost/server/public/model.BuildEnterpriseReady=false",
       "main_pkg": "./cmd/mattermost",
       "module": "github.com/mattermost/mattermost/server/v8",
       "module_dir": "./server",
@@ -73,7 +93,7 @@
         "production"
       ],
       "cgo_enabled": 0,
-      "ldflags": "-s -w -X github.com/mattermost/mattermost/server/v8/cmd/mmctl/commands.buildDate=2026-11-25T13:47:38Z -X github.com/mattermost/mattermost/server/v8/cmd/mmctl/commands.gitCommit=@COMMIT@",
+      "ldflags": "-s -w -X github.com/mattermost/mattermost/server/v8/cmd/mmctl/commands.buildDate=2026-12-02T06:07:55Z -X github.com/mattermost/mattermost/server/v8/cmd/mmctl/commands.gitCommit=@COMMIT@",
       "main_pkg": "./cmd/mmctl",
       "module": "github.com/mattermost/mattermost/server/v8",
       "module_dir": "./server",
@@ -85,7 +105,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1260,
+  "chain_id": 1370,
   "dep_bumps": [
     {
       "module": "golang.org/x/crypto",
@@ -126,7 +146,7 @@
       "role": "offline_builder"
     },
     {
-      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
       "ref": "ubuntu:24.04",
       "role": "base"
     }
@@ -172,9 +192,9 @@
     "multi_module": true,
     "ref": "v12.1.0",
     "repo": "https://github.com/mattermost/mattermost",
-    "source_date_epoch": 1795614458,
+    "source_date_epoch": 1796191675,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v12.1.0-CE-ubuntu24.04-r1 was cut (2026-11-25T13:47:38Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 243e3d013520, dated 2026-11-05T08:43:51Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v12.1.0-CE-ubuntu24.04-r2 was cut (2026-12-02T06:07:55Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 243e3d013520, dated 2026-11-05T08:43:51Z (source.commit_epoch).",
     "vendor_build": {
       "cmds": [
         "(cd webapp && npm_config_engine_strict=false npm ci --include=dev)",
@@ -183,8 +203,8 @@
         "rm -rf webapp/node_modules webapp/*/node_modules webapp/platform/*/node_modules"
       ],
       "node_dist": {
-        "sha256": "061ec3e3062115705b56b51fa9cc330ab50d34b6969387d4e4b1a50c6809acc2",
-        "version": "24.22.3"
+        "sha256": "87245483164e626bcc267117435d5642609c53df37a26cc51d9545cc9956b49a",
+        "version": "24.23.0"
       },
       "node_version": "24",
       "tooling": [
