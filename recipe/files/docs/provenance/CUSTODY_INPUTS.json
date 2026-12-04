@@ -2,8 +2,8 @@
   "schema": "kitforge.custody_inputs.v1",
   "slug": "mattermost",
   "repo": "https://github.com/mattermost/mattermost",
-  "ref": "v12.1.0",
-  "commit": "243e3d0135203ab9166fe8f2873b07f697b06fd4",
+  "ref": "v12.1.1",
+  "commit": "e3b9a7f69af5aab484992cbec2f3f98bba40e597",
   "edition": "CE",
   "ce_audit": {
     "ce_only": true,

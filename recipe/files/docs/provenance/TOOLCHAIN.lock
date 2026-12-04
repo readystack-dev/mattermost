@@ -78,7 +78,7 @@
         "production"
       ],
       "cgo_enabled": 0,
-      "ldflags": "-s -w -X github.com/mattermost/mattermost/server/public/model.BuildNumber=@VERSION_BARE@ -X github.com/mattermost/mattermost/server/public/model.BuildDate=2026-12-02T06:07:55Z -X github.com/mattermost/mattermost/server/public/model.BuildHash=@COMMIT@ -X github.com/mattermost/mattermost/server/public/model.BuildHashEnterprise=none -X github.com/mattermost/mattermost/server/public/model.BuildEnterpriseReady=false",
+      "ldflags": "-s -w -X github.com/mattermost/mattermost/server/public/model.BuildNumber=@VERSION_BARE@ -X github.com/mattermost/mattermost/server/public/model.BuildDate=2026-12-04T15:10:03Z -X github.com/mattermost/mattermost/server/public/model.BuildHash=@COMMIT@ -X github.com/mattermost/mattermost/server/public/model.BuildHashEnterprise=none -X github.com/mattermost/mattermost/server/public/model.BuildEnterpriseReady=false",
       "main_pkg": "./cmd/mattermost",
       "module": "github.com/mattermost/mattermost/server/v8",
       "module_dir": "./server",
@@ -93,7 +93,7 @@
         "production"
       ],
       "cgo_enabled": 0,
-      "ldflags": "-s -w -X github.com/mattermost/mattermost/server/v8/cmd/mmctl/commands.buildDate=2026-12-02T06:07:55Z -X github.com/mattermost/mattermost/server/v8/cmd/mmctl/commands.gitCommit=@COMMIT@",
+      "ldflags": "-s -w -X github.com/mattermost/mattermost/server/v8/cmd/mmctl/commands.buildDate=2026-12-04T15:10:03Z -X github.com/mattermost/mattermost/server/v8/cmd/mmctl/commands.gitCommit=@COMMIT@",
       "main_pkg": "./cmd/mmctl",
       "module": "github.com/mattermost/mattermost/server/v8",
       "module_dir": "./server",
@@ -105,7 +105,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1370,
+  "chain_id": 1481,
   "dep_bumps": [
     {
       "module": "golang.org/x/crypto",
@@ -175,8 +175,8 @@
       "GOWORK": "off"
     },
     "builder_image": "golang:1.26.11-bookworm",
-    "commit": "243e3d0135203ab9166fe8f2873b07f697b06fd4",
-    "commit_epoch": 1793868231,
+    "commit": "e3b9a7f69af5aab484992cbec2f3f98bba40e597",
+    "commit_epoch": 1796051695,
     "ee_strip": [
       "server/enterprise",
       "LICENSE.enterprise"
@@ -190,11 +190,11 @@
     "go_module_root": "github.com/mattermost/mattermost/server/v8",
     "go_version_required": "1.26.10",
     "multi_module": true,
-    "ref": "v12.1.0",
+    "ref": "v12.1.1",
     "repo": "https://github.com/mattermost/mattermost",
-    "source_date_epoch": 1796191675,
+    "source_date_epoch": 1796397003,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v12.1.0-CE-ubuntu24.04-r2 was cut (2026-12-02T06:07:55Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 243e3d013520, dated 2026-11-05T08:43:51Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v12.1.1-CE-ubuntu24.04-r1 was cut (2026-12-04T15:10:03Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit e3b9a7f69af5, dated 2026-11-30T15:14:55Z (source.commit_epoch).",
     "vendor_build": {
       "cmds": [
         "(cd webapp && npm_config_engine_strict=false npm ci --include=dev)",
@@ -213,5 +213,5 @@
       ]
     }
   },
-  "version": "v12.1.0"
+  "version": "v12.1.1"
 }

@@ -1,11 +1,11 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "mattermost",
-  "image": "readystack/mattermost:v12.1.0-CE-ubuntu24.04-r2",
+  "image": "readystack/mattermost:v12.1.1-CE-ubuntu24.04-r1",
   "build_method": "source-rebuild-go",
   "source": {
     "repo": "https://github.com/mattermost/mattermost",
-    "ref": "v12.1.0",
+    "ref": "v12.1.1",
     "builder_image": "golang:1.26.11-bookworm",
     "go_module_root": "github.com/mattermost/mattermost/server/v8",
     "go_version_required": "1.26.10",
@@ -52,12 +52,12 @@
         "sha256": "87245483164e626bcc267117435d5642609c53df37a26cc51d9545cc9956b49a"
       }
     },
-    "source_date_epoch": 1796191675,
-    "source_date_epoch_provenance": "the time release v12.1.0-CE-ubuntu24.04-r2 was cut (2026-12-02T06:07:55Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 243e3d013520, dated 2026-11-05T08:43:51Z (source.commit_epoch).",
+    "source_date_epoch": 1796397003,
+    "source_date_epoch_provenance": "the time release v12.1.1-CE-ubuntu24.04-r1 was cut (2026-12-04T15:10:03Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit e3b9a7f69af5, dated 2026-11-30T15:14:55Z (source.commit_epoch).",
     "_version_note": "v12.0.0 is the LATEST GA (queue-latest-version policy; checked 2026-10-20): published 2026-10-14, prerelease=false. v11.11.2 (2026-10-19) is a patch on the older 11.11 line and v12.1.0-rc1 is a release candidate. Do not confuse the per-package tags in this monorepo with the application release.",
-    "commit": "243e3d0135203ab9166fe8f2873b07f697b06fd4",
+    "commit": "e3b9a7f69af5aab484992cbec2f3f98bba40e597",
     "source_date_epoch_basis": "release-cut",
-    "commit_epoch": 1793868231
+    "commit_epoch": 1796051695
   },
   "binaries_from_source": [
     {
@@ -69,7 +69,7 @@
       "build_tags": [
         "production"
       ],
-      "ldflags": "-s -w -X github.com/mattermost/mattermost/server/public/model.BuildNumber=@VERSION_BARE@ -X github.com/mattermost/mattermost/server/public/model.BuildDate=2026-12-02T06:07:55Z -X github.com/mattermost/mattermost/server/public/model.BuildHash=@COMMIT@ -X github.com/mattermost/mattermost/server/public/model.BuildHashEnterprise=none -X github.com/mattermost/mattermost/server/public/model.BuildEnterpriseReady=false",
+      "ldflags": "-s -w -X github.com/mattermost/mattermost/server/public/model.BuildNumber=@VERSION_BARE@ -X github.com/mattermost/mattermost/server/public/model.BuildDate=2026-12-04T15:10:03Z -X github.com/mattermost/mattermost/server/public/model.BuildHash=@COMMIT@ -X github.com/mattermost/mattermost/server/public/model.BuildHashEnterprise=none -X github.com/mattermost/mattermost/server/public/model.BuildEnterpriseReady=false",
       "_ldflags_note": "Upstream's server/Makefile LDFLAGS, which this kit's plain `go build` does not run: model.BuildNumber, BuildDate, BuildHash, BuildHashEnterprise and BuildEnterpriseReady. Without them `mattermost version` and /api/v4/config/client reported an empty build number, hash and BuildEnterpriseReady (live v12.0.2 and chain 1260, watch 21788), and the client config could not show this is a Team Edition build. BuildEnterpriseReady=false and BuildHashEnterprise=none are what the Makefile sets with no enterprise tree. BuildNumber is the release (never `dev`: the server turns on developer behaviour for that value, channels/web/handlers.go). BuildDate is the release's SOURCE_DATE_EPOCH in ISO form, not upstream's `date -u`, so the build stays reproducible and scripts/retarget.py moves it with the release date (release_date.move_ldflag_dates). verify_contains fails the build if the hash stamp did not land (-X on a missing symbol is silently ignored).",
       "verify_subcmd": "version",
       "verify_contains": "Build Hash: @COMMIT@",
@@ -85,7 +85,7 @@
       "build_tags": [
         "production"
       ],
-      "ldflags": "-s -w -X github.com/mattermost/mattermost/server/v8/cmd/mmctl/commands.buildDate=2026-12-02T06:07:55Z -X github.com/mattermost/mattermost/server/v8/cmd/mmctl/commands.gitCommit=@COMMIT@",
+      "ldflags": "-s -w -X github.com/mattermost/mattermost/server/v8/cmd/mmctl/commands.buildDate=2026-12-04T15:10:03Z -X github.com/mattermost/mattermost/server/v8/cmd/mmctl/commands.gitCommit=@COMMIT@",
       "_ldflags_note": "Upstream's MMCTL_LDFLAGS: buildDate (the release's SOURCE_DATE_EPOCH, as for the server) and gitCommit. gitTreeState and commitDate are left unset (`dev`): the tree is built with source_patches applied, and the upstream commit date is not moved by a retarget.",
       "verify_subcmd": "version",
       "verify_contains": "@COMMIT@",

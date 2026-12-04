@@ -5,7 +5,7 @@ FROM golang:1.26.11-bookworm@sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c
 RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates curl gnupg make && \
     curl -fsSL --retry 5 -o /tmp/node-v24.23.0-linux-x64.tar.gz https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-x64.tar.gz && echo '87245483164e626bcc267117435d5642609c53df37a26cc51d9545cc9956b49a  /tmp/node-v24.23.0-linux-x64.tar.gz' | sha256sum -c - && tar -xzf /tmp/node-v24.23.0-linux-x64.tar.gz -C /usr/local --strip-components 1 --no-same-owner && rm /tmp/node-v24.23.0-linux-x64.tar.gz && node --version && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
-RUN git clone --depth 1 --branch v12.1.0 -q https://github.com/mattermost/mattermost . && test "$(git rev-parse HEAD)" = 243e3d0135203ab9166fe8f2873b07f697b06fd4
+RUN git clone --depth 1 --branch v12.1.1 -q https://github.com/mattermost/mattermost . && test "$(git rev-parse HEAD)" = e3b9a7f69af5aab484992cbec2f3f98bba40e597
 RUN (cd webapp && npm_config_engine_strict=false npm ci --include=dev) && \
     (cd webapp && NODE_OPTIONS=--max-old-space-size=6144 npm run build) && \
     test -d webapp/channels/dist && echo 'webapp build present' && \

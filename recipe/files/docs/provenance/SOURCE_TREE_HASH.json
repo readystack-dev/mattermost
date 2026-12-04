@@ -2,8 +2,8 @@
   "schema": "kitforge.source_tree_hash.v1",
   "slug": "mattermost",
   "repo": "https://github.com/mattermost/mattermost",
-  "ref": "v12.1.0",
-  "commit": "243e3d0135203ab9166fe8f2873b07f697b06fd4",
-  "tree_listing_sha256": "0464dec4f7d6a3bb3884c97aa564968bd37af6103511463f9b59afb3dbd34d1e",
-  "file_count": 16329
+  "ref": "v12.1.1",
+  "commit": "e3b9a7f69af5aab484992cbec2f3f98bba40e597",
+  "tree_listing_sha256": "4f689ae6886da71a9f4aa8998bb2690904092a8ec05415d5a40a743cfff5e0b4",
+  "file_count": 16334
 }
