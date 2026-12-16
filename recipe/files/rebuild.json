@@ -1,14 +1,14 @@
 {
   "bases": [
     {
-      "digest": "sha256:79ecd0a7157c7a4cf3b281ced8465350591bf54fedab540e75374a003e1fde7e",
-      "layout": "bases/golang_1.26.11-bookworm_dc40a13b6130.oci",
-      "ref": "golang:1.26.11-bookworm@sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0"
+      "digest": "sha256:98a349c745bacbe5a9d82c4bdf1547eae9ce476a7e40a950b9b3fde86dc958f4",
+      "layout": "bases/golang_1.27.5-bookworm_d4287285014a.oci",
+      "ref": "golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f"
     },
     {
-      "digest": "sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486",
-      "layout": "bases/ubuntu_24.04_261d8cb462e9.oci",
-      "ref": "ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2"
+      "digest": "sha256:2cdbdced2e493da98397988c0b9d4da21e8d4e4294a9bda51ee17d2df95e246a",
+      "layout": "bases/ubuntu_24.04_71ce974fca84.oci",
+      "ref": "ubuntu:24.04@sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb"
     }
   ],
   "engine": {
@@ -21,16 +21,16 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1796397003,
-    "tree_hash": "sha256:2c0c7c34e58c0b45838bd2e71bab2b75667d91365e28c808142489913853bbf1"
+    "source_date_epoch": 1796804455,
+    "tree_hash": "sha256:a3a239883a142f405d37cff6f7f1c90f33ab02286ae6e81c77202217e7282d1e"
   },
   "probe": {
     "skip": "this image needs pg (not part of this archive); boot it with your own services as the admin handbook describes"
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:8a1a69bff8ad7c8476c0b5ed19957ca191a9065060fa31f32f9fc096a3de45ab",
-    "image_manifest_digest": "sha256:97dae5fc0148430e28f0726602950d2d714c513a23824f55952f609c252d0056",
-    "name": "docker.io/readystack/mattermost:v12.1.1-CE-ubuntu24.04-r1"
+    "config_digest": "sha256:f83db96cc1c67d434ceecd431779df2c9e9589305cc5c8029725053f563f6d46",
+    "image_manifest_digest": "sha256:5a0a5da337e51b6de9caa258fc5aa1ac601d81f9ed434cda43e3fa700befaeb6",
+    "name": "docker.io/readystack/mattermost:v12.1.1-CE-ubuntu24.04-r2"
   }
 }
