@@ -21,16 +21,16 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1797530574,
-    "tree_hash": "sha256:53ec33d8c5e1147f26fcf1bca893f59bb2e77315ea8134a03e67440c4bbfdc9c"
+    "source_date_epoch": 1797617065,
+    "tree_hash": "sha256:f01198a7247c354ee4359965dc4adfdc1fcd3e4395cece2c30a8dbfce9ec3c4b"
   },
   "probe": {
     "skip": "this image needs pg (not part of this archive); boot it with your own services as the admin handbook describes"
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:5e8eaf2e20617afd6c79821a589c0361a2c1567ef7fcd0fbb1c57bf900924ef9",
-    "image_manifest_digest": "sha256:95a2d63876b46fe94db385efe98107dab9efa8b4fd9afedd5c6886825bb4749c",
-    "name": "docker.io/readystack/mattermost:v12.1.1-CE-ubuntu24.04-r3"
+    "config_digest": "sha256:e4885fa83dc5ec30a130eec7b01e9cd3661b3bce46f4602971a2c13b0172f524",
+    "image_manifest_digest": "sha256:ba5060a807e2c04f643a4f0bc4f55264d4ec164b2494571452b2bf8a0a09e8a1",
+    "name": "docker.io/readystack/mattermost:v12.1.1-CE-ubuntu24.04-r4"
   }
 }
