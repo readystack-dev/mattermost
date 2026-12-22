@@ -3,13 +3,13 @@
 FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS build_mattermost
 COPY vendored/mattermost-src/ /src/
 WORKDIR /src/server
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1797617065
-RUN go build -trimpath -tags "production" -ldflags='-s -w -X github.com/mattermost/mattermost/server/public/model.BuildNumber=12.1.1 -X github.com/mattermost/mattermost/server/public/model.BuildDate=2026-12-18T18:04:25Z -X github.com/mattermost/mattermost/server/public/model.BuildHash=e3b9a7f69af5aab484992cbec2f3f98bba40e597 -X github.com/mattermost/mattermost/server/public/model.BuildHashEnterprise=none -X github.com/mattermost/mattermost/server/public/model.BuildEnterpriseReady=false' -o /mattermost ./cmd/mattermost && /mattermost version > /tmp/mattermost.version 2>&1; cat /tmp/mattermost.version; grep -qF 'Build Hash: e3b9a7f69af5aab484992cbec2f3f98bba40e597' /tmp/mattermost.version || { echo 'mattermost version does not report Build Hash: e3b9a7f69af5aab484992cbec2f3f98bba40e597'; exit 1; }
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1797919617
+RUN go build -trimpath -tags "production" -ldflags='-s -w -X github.com/mattermost/mattermost/server/public/model.BuildNumber=12.1.1 -X github.com/mattermost/mattermost/server/public/model.BuildDate=2026-12-22T06:06:57Z -X github.com/mattermost/mattermost/server/public/model.BuildHash=e3b9a7f69af5aab484992cbec2f3f98bba40e597 -X github.com/mattermost/mattermost/server/public/model.BuildHashEnterprise=none -X github.com/mattermost/mattermost/server/public/model.BuildEnterpriseReady=false' -o /mattermost ./cmd/mattermost && /mattermost version > /tmp/mattermost.version 2>&1; cat /tmp/mattermost.version; grep -qF 'Build Hash: e3b9a7f69af5aab484992cbec2f3f98bba40e597' /tmp/mattermost.version || { echo 'mattermost version does not report Build Hash: e3b9a7f69af5aab484992cbec2f3f98bba40e597'; exit 1; }
 FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS build_mmctl
 COPY vendored/mattermost-src/ /src/
 WORKDIR /src/server
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1797617065
-RUN go build -trimpath -tags "production" -ldflags='-s -w -X github.com/mattermost/mattermost/server/v8/cmd/mmctl/commands.buildDate=2026-12-18T18:04:25Z -X github.com/mattermost/mattermost/server/v8/cmd/mmctl/commands.gitCommit=e3b9a7f69af5aab484992cbec2f3f98bba40e597' -o /mmctl ./cmd/mmctl && /mmctl version > /tmp/mmctl.version 2>&1; cat /tmp/mmctl.version; grep -qF 'e3b9a7f69af5aab484992cbec2f3f98bba40e597' /tmp/mmctl.version || { echo 'mmctl version does not report e3b9a7f69af5aab484992cbec2f3f98bba40e597'; exit 1; }
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1797919617
+RUN go build -trimpath -tags "production" -ldflags='-s -w -X github.com/mattermost/mattermost/server/v8/cmd/mmctl/commands.buildDate=2026-12-22T06:06:57Z -X github.com/mattermost/mattermost/server/v8/cmd/mmctl/commands.gitCommit=e3b9a7f69af5aab484992cbec2f3f98bba40e597' -o /mmctl ./cmd/mmctl && /mmctl version > /tmp/mmctl.version 2>&1; cat /tmp/mmctl.version; grep -qF 'e3b9a7f69af5aab484992cbec2f3f98bba40e597' /tmp/mmctl.version || { echo 'mmctl version does not report e3b9a7f69af5aab484992cbec2f3f98bba40e597'; exit 1; }
 FROM ubuntu:24.04@sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb
 ENV DEBIAN_FRONTEND=noninteractive MM_SERVICESETTINGS_LISTENADDRESS=:8065 MM_SERVICESETTINGS_SITEURL=http://localhost:8065 MM_PLUGINSETTINGS_DIRECTORY=/mattermost/plugins MM_PLUGINSETTINGS_CLIENTDIRECTORY=/mattermost/client/plugins MM_FILESETTINGS_DIRECTORY=/mattermost/data MM_LOGSETTINGS_FILELOCATION=/mattermost/logs MM_SQLSETTINGS_DRIVERNAME=postgres PATH=/mattermost/bin:$PATH
 RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs \
@@ -20,7 +20,7 @@ RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs \
     { [ -z "$bad" ] || { echo "vendored debs not installed at their vendored version:$bad" >&2; false; }; } && \
     rm -rf /var/lib/apt/lists/* \
            /var/log/dpkg.log /var/log/alternatives.log /var/log/apt /var/cache/ldconfig/aux-cache /var/cache/fontconfig
-ARG SOURCE_DATE_EPOCH=1797617065
+ARG SOURCE_DATE_EPOCH=1797919617
 RUN groupadd -r mattermost && useradd -r -g mattermost -d /mattermost -m mattermost && \
     mkdir -p /mattermost /mattermost/data /mattermost/logs /mattermost/config /mattermost/plugins /mattermost/client/plugins && chown -R mattermost:mattermost /mattermost /mattermost/data /mattermost/logs /mattermost/config /mattermost/plugins /mattermost/client/plugins && \
     : "${SOURCE_DATE_EPOCH:?SOURCE_DATE_EPOCH must be set for a reproducible build}" && \
@@ -34,7 +34,7 @@ COPY --from=build_mattermost /src/server/templates /mattermost/templates
 COPY --from=build_mattermost /src/server/fonts /mattermost/fonts
 RUN chmod 755 /mattermost/bin/mattermost; chmod 755 /mattermost/bin/mmctl; rm -rf /mattermost/templates/partials /mattermost/templates/*.mjml; chown -R mattermost:mattermost /mattermost/client; chown -R mattermost:mattermost /mattermost/i18n; chown -R mattermost:mattermost /mattermost/templates; chown -R mattermost:mattermost /mattermost/fonts
 LABEL org.opencontainers.image.title="Mattermost"
-LABEL org.opencontainers.image.version="v12.1.1-CE-ubuntu24.04-r4"
+LABEL org.opencontainers.image.version="v12.1.1-CE-ubuntu24.04-r5"
 LABEL org.opencontainers.image.licenses="AGPL-3.0-only"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/mattermost"
 LABEL org.opencontainers.image.description="Self-hosted team messaging — Team Edition, built from source with Enterprise code removed"
