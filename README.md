@@ -6,13 +6,13 @@
 
 # Mattermost: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/mattermost:v12.1.1-CE-ubuntu24.04-r4`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/mattermost:v12.1.1-CE-ubuntu24.04-r5`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [v12.1.1-CE-ubuntu24.04-r4](https://github.com/readystack-dev/mattermost/releases/tag/v12.1.1-CE-ubuntu24.04-r4)
-- Image: [`docker.io/readystack/mattermost:v12.1.1-CE-ubuntu24.04-r4`](https://hub.docker.com/r/readystack/mattermost/tags), manifest digest `sha256:ba5060a807e2c04f643a4f0bc4f55264d4ec164b2494571452b2bf8a0a09e8a1`
+- Release: [v12.1.1-CE-ubuntu24.04-r5](https://github.com/readystack-dev/mattermost/releases/tag/v12.1.1-CE-ubuntu24.04-r5)
+- Image: [`docker.io/readystack/mattermost:v12.1.1-CE-ubuntu24.04-r5`](https://hub.docker.com/r/readystack/mattermost/tags), manifest digest `sha256:d16a9585292a2a0c72a62d99ce221a214ea4419d1d54492f0ebf9b89411f317c`
 - Product page: https://readystack.dev/products/mattermost
 - Source and build recipe: https://readystack.dev/products/mattermost/recipe
-- Build trail: https://readystack.dev/products/mattermost/trail/v12.1.1-CE-ubuntu24.04-r4
+- Build trail: https://readystack.dev/products/mattermost/trail/v12.1.1-CE-ubuntu24.04-r5
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=mattermost
 
 ## The image
@@ -31,12 +31,12 @@ From the upstream project's own description: https://github.com/mattermost/matte
 
 ## This release
 
-- Docker Scout policy grade at release: **A** (94%), graded 2026-12-18 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
+- Docker Scout policy grade at release: **A** (94%), graded 2026-12-22 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
   - Docker Scout counts 121 packages with copyleft licences (GPL, LGPL, MPL), all of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
 - Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
 - Runs as a non-root user (`mattermost`).
 - Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-12-18; the rebuilt image digest is the published one.
+- Rebuilt from this kit with network egress blocked on 2026-12-22; the rebuilt image digest is the published one.
 - Base: Ubuntu 24.04.
 
 The current grade, measured again every day, is on https://readystack.dev/products/mattermost.
@@ -45,7 +45,7 @@ Mattermost is distributed under its upstream licence (AGPL-3.0-only); the kit co
 
 ## Download
 
-From the [v12.1.1-CE-ubuntu24.04-r4 release](https://github.com/readystack-dev/mattermost/releases/tag/v12.1.1-CE-ubuntu24.04-r4): `ReadyStack-mattermost-v12.1.1-CE-ubuntu24.04-r4.tar.gz` (1000.1 MB), SHA-256 `983cf64f683e433fd7ace91fa9138d5e3ebb0205cc0914e81314e5e439401cc2`.
+From the [v12.1.1-CE-ubuntu24.04-r5 release](https://github.com/readystack-dev/mattermost/releases/tag/v12.1.1-CE-ubuntu24.04-r5): `ReadyStack-mattermost-v12.1.1-CE-ubuntu24.04-r5.tar.gz` (1000.1 MB), SHA-256 `dd76bb6e69b5edbb5b27590c7abfbd519524c7fc4926961d6989cc45cf913281`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +57,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-mattermost-v12.1.1-CE-ubuntu24.04-r4.rebuild.json.sigstore ReadyStack-mattermost-v12.1.1-CE-ubuntu24.04-r4.rebuild.json
+  --bundle ReadyStack-mattermost-v12.1.1-CE-ubuntu24.04-r5.rebuild.json.sigstore ReadyStack-mattermost-v12.1.1-CE-ubuntu24.04-r5.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-mattermost-v12.1.1-CE-ubuntu24.04-r4.tar.gz
-cd v12.1.1-CE-ubuntu24.04-r4
+tar -xpzf ReadyStack-mattermost-v12.1.1-CE-ubuntu24.04-r5.tar.gz
+cd v12.1.1-CE-ubuntu24.04-r5
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-mattermost-v12.1.1-CE-ubuntu24.04-r4.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-mattermost-v12.1.1-CE-ubuntu24.04-r5.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 
