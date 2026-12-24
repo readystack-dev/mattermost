@@ -1,15 +1,15 @@
-# Mattermost v12.1.1 — ReadyStack release `v12.1.1-CE-ubuntu24.04-r5`
+# Mattermost v12.1.1 — ReadyStack release `v12.1.1-CE-ubuntu24.04-r6`
 
-Generated 2026-12-22 from this release's build records and strategy. Statements that come from a single record name it in brackets; the others come from this release's strategy and build log.
+Generated 2026-12-24 from this release's build records and strategy. Statements that come from a single record name it in brackets; the others come from this release's strategy and build log.
 
 ## Release
 
-- **Image:** `readystack/mattermost:v12.1.1-CE-ubuntu24.04-r5` (linux/amd64). Index digest `sha256:68b81a9319be2379dcb824bb3127acc0d5d9c115a67c28f4222586ac65ec7c3d` [`docs/provenance/LOCKED_DIGEST.txt`].
-- **Image manifest digest:** `sha256:d16a9585292a2a0c72a62d99ce221a214ea4419d1d54492f0ebf9b89411f317c` [`TARGET_DIGEST.txt`].
+- **Image:** `readystack/mattermost:v12.1.1-CE-ubuntu24.04-r6` (linux/amd64). Index digest `sha256:d8684af9651da5f507956e89c2db4fac6bda69422fbff0bdd53049cfeec2ae9c` [`docs/provenance/LOCKED_DIGEST.txt`].
+- **Image manifest digest:** `sha256:838366307e000521c3d16147d620232f12a80b5e728564a8f89febbd9a2e97c5` [`TARGET_DIGEST.txt`].
 - **Upstream:** Mattermost v12.1.1 built from source at `v12.1.1` of https://github.com/mattermost/mattermost — upstream notes: https://github.com/mattermost/mattermost/releases/tag/v12.1.1 [`docs/provenance/BUILD_RECIPE.json`].
 - **Base image:** `ubuntu:24.04`; runtime user `mattermost`.
 - **Build:** `source-rebuild-go`, compiled offline with `--network=none`.
-- **Supersedes:** ReadyStack release `v12.1.1-CE-ubuntu24.04-r4`.
+- **Supersedes:** ReadyStack release `v12.1.1-CE-ubuntu24.04-r5`.
 
 ## What changed in this release
 
@@ -20,19 +20,19 @@ Generated 2026-12-22 from this release's build records and strategy. Statements 
   - `golang.org/x/net` raised from upstream's `v0.58.0` to at least `v0.64.0` (shipped: `v0.64.0`)
   - `github.com/klauspost/compress` raised from upstream's `v1.19.2` to at least `v1.20.2` (shipped: `v1.20.2`)
   - `github.com/andybalholm/brotli` at least `v1.2.7`: not raised, upstream already pins `v1.2.7` (shipped: `v1.2.7`)
-- Mattermost v12.1.1 is unchanged from the release this supersedes (v12.1.1-CE-ubuntu24.04-r4); this release rebuilds it. Changes: libgssapi-krb5-2 moves from 1.20.1-6ubuntu2.12 to 1.20.1-6ubuntu2.13 (USN-9887-1); libk5crypto3 moves from 1.20.1-6ubuntu2.12 to 1.20.1-6ubuntu2.13 (USN-9887-1); libkrb5-3 moves from 1.20.1-6ubuntu2.12 to 1.20.1-6ubuntu2.13 (USN-9887-1); libkrb5support0 moves from 1.20.1-6ubuntu2.12 to 1.20.1-6ubuntu2.13 (USN-9887-1). Settings, ports and data volumes are those of v12.1.1-CE-ubuntu24.04-r4: replace the container with this image on the same volumes.
+- Mattermost v12.1.1 is unchanged from the release this supersedes (v12.1.1-CE-ubuntu24.04-r5); this release rebuilds it. Changes: libc-bin moves from 2.39-0ubuntu8.13 to 2.39-0ubuntu8.14 (UBUNTU-CVE-2026-146837); libc6 moves from 2.39-0ubuntu8.13 to 2.39-0ubuntu8.14 (UBUNTU-CVE-2026-146837). Settings, ports and data volumes are those of v12.1.1-CE-ubuntu24.04-r5: replace the container with this image on the same volumes.
 
-## Security status at release (measured 2026-12-22)
+## Security status at release (measured 2026-12-24)
 
 - **Docker Scout:** 0 fixable critical/high vulnerabilities; runs as `mattermost` (non-root); SBOM + provenance attestations present (SPDX SBOM + SLSA v1) [`docs/provenance/SCOUT_VERDICT.json`].
 - **OSV cross-check:** no fixable critical/high vulnerability beyond Docker Scout's findings.
-- **Signature:** cosign signature verified by ReadyStack's release gate before publishing; check it yourself with `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/mattermost:v12.1.1-CE-ubuntu24.04-r5` (signatures are recorded in the public Sigstore transparency log).
+- **Signature:** cosign signature verified by ReadyStack's release gate before publishing; check it yourself with `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/mattermost:v12.1.1-CE-ubuntu24.04-r6` (signatures are recorded in the public Sigstore transparency log).
 - **ReadyStack release check at release:** passed (ReadyStack's own test, not a Docker Scout grade). Vulnerabilities are disclosed every day and the image never changes, so it is re-checked daily, beside Docker Scout's own dated grade, at https://readystack.dev/queue.
 - **Before exposing this service:** The first account created on a new server becomes the System Admin without an invitation. Create it before exposing the port.
 
 ## Reproducibility
 
-Rebuilds offline from this archive to the identical image digest `sha256:d16a9585292a2a0c72a62d99ce221a214ea4419d1d54492f0ebf9b89411f317c`: run `./BUILD_OFFLINE.sh`, then `./VERIFY_OFFLINE.sh` (add `--online` to confirm the Docker Hub tag holds the same digest). Before publishing, ReadyStack rebuilt the kit with `./BUILD_OFFLINE.sh` and compared the result with the published digest [`docs/provenance/REPRO_VERIFICATION.json`], then ran `./BUILD_OFFLINE.sh` and `./VERIFY_OFFLINE.sh` from this archive (without `--online`).
+Rebuilds offline from this archive to the identical image digest `sha256:838366307e000521c3d16147d620232f12a80b5e728564a8f89febbd9a2e97c5`: run `./BUILD_OFFLINE.sh`, then `./VERIFY_OFFLINE.sh` (add `--online` to confirm the Docker Hub tag holds the same digest). Before publishing, ReadyStack rebuilt the kit with `./BUILD_OFFLINE.sh` and compared the result with the published digest [`docs/provenance/REPRO_VERIFICATION.json`], then ran `./BUILD_OFFLINE.sh` and `./VERIFY_OFFLINE.sh` from this archive (without `--online`).
 
 ## Validation
 
@@ -42,15 +42,15 @@ Rebuilds offline from this archive to the identical image digest `sha256:d16a958
 
 ## Known issues
 
-- **high** (upstream): First visitor can claim the administrator account until setup is completed [`RSD-mattermost-8459af072e`]
-- **low** (ReadyStack package): Admin handbook: Round-1 minor not corrected: restore step 6's block still begins with the stop/rm that step 1 already ran, so the first command fails and, in a script with set -e, stops the procedure before docker… [`RSD-mattermost-6368023ac1`] (carried from `v12.1.0-CE-ubuntu24.04-r1`, recorded there as `RSD-mattermost-801d3631a2`)
+- **high** (upstream): First visitor can claim the administrator account until setup is completed [`RSD-mattermost-7db62f783d`]
+- **low** (ReadyStack package): Admin handbook: Round-1 minor not corrected: restore step 6's block still begins with the stop/rm that step 1 already ran, so the first command fails and, in a script with set -e, stops the procedure before docker… [`RSD-mattermost-19cadab7f3`] (carried from `v12.1.0-CE-ubuntu24.04-r1`, recorded there as `RSD-mattermost-801d3631a2`)
 
 ## Verify this archive
 
 ```
 sha256sum -c CHECKSUMS.sha256
 ./BUILD_OFFLINE.sh && ./VERIFY_OFFLINE.sh --online
-cosign verify --key https://readystack.dev/keys/cosign.pub readystack/mattermost:v12.1.1-CE-ubuntu24.04-r5
+cosign verify --key https://readystack.dev/keys/cosign.pub readystack/mattermost:v12.1.1-CE-ubuntu24.04-r6
 ```
 
 ReadyStack records every signature in the public Sigstore transparency log (Rekor), so the command needs no extra flags.
