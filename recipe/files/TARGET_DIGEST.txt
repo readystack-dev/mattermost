@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:ec1f9107d2088887e500bc7a859c781165858284939beef272efd21a583d350b
-config_digest=sha256:6c1b2a2a7d8fbc91315f3b6d8b6c11157534883e1c789bd6e5cb4e581da701dd
-tag=readystack/mattermost:v12.1.1-CE-ubuntu24.04-r7
+image_manifest_digest=sha256:b601ff380bd6c6865abdc6157a27cc624f3a9ccb87ff8047fbd7896c5cdae699
+config_digest=sha256:695ab05827591636be98cf0b6b30e073003e7063312b502cace02f346193ebda
+tag=readystack/mattermost:v12.1.1-CE-ubuntu24.04-r8
 probe_port=8065
 probe_path=/api/v4/system/ping
 probe_timeout=180
